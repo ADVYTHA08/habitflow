@@ -1,0 +1,158 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HabitFlow | Build Better Habits</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="container">
+
+        <!-- AUTHENTICATION -->
+        <section id="authSection" class="auth-section">
+            <div class="auth-card">
+                <h1>HabitFlow ✨</h1>
+                <p class="subtitle">Small habits. Big changes.</p>
+
+                <div id="registerForm">
+                    <h2>Create Account</h2>
+
+                    <input type="text" id="registerName"
+                        placeholder="Your name" autocomplete="name">
+
+                    <input type="email" id="registerEmail"
+                        placeholder="Email address" autocomplete="email">
+
+                    <input type="password" id="registerPassword"
+                        placeholder="Password (minimum 6 characters)"
+                        autocomplete="new-password">
+
+                    <button id="registerBtn">Create Account</button>
+
+                    <p>Already have an account?
+                        <a href="#" id="showLogin">Login</a>
+                    </p>
+                </div>
+
+                <div id="loginForm" hidden>
+                    <h2>Welcome Back!</h2>
+
+                    <input type="email" id="loginEmail"
+                        placeholder="Email address" autocomplete="email">
+
+                    <input type="password" id="loginPassword"
+                        placeholder="Password" autocomplete="current-password">
+
+                    <button id="loginBtn">Login</button>
+
+                    <p>New here?
+                        <a href="#" id="showRegister">Create Account</a>
+                    </p>
+                </div>
+
+                <p id="authMessage" class="message" aria-live="polite"></p>
+            </div>
+        </section>
+
+        <!-- DASHBOARD -->
+        <section id="dashboard" hidden>
+
+            <header class="topbar">
+                <div>
+                    <h1>HabitFlow ✨</h1>
+                    <p>Build better habits, one day at a time.</p>
+                </div>
+
+                <div class="user-area">
+                    <span id="welcomeUser"></span>
+                    <button id="logoutBtn" class="logout-btn">Logout</button>
+                </div>
+            </header>
+
+            <section class="welcome-card">
+                <h2>Make today count! 🌱</h2>
+                <p>Consistency is more important than perfection.</p>
+                <p id="currentDate"></p>
+            </section>
+
+            <!-- STATISTICS -->
+            <section class="stats-grid">
+                <div class="stat-card">
+                    <span>Total Habits</span>
+                    <h2 id="totalHabits">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <span>Completed Today</span>
+                    <h2 id="completedHabits">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <span>Pending Today</span>
+                    <h2 id="pendingHabits">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <span>Current Streak 🔥</span>
+                    <h2 id="bestStreak">0</h2>
+                </div>
+            </section>
+
+            <!-- PROGRESS -->
+            <section class="progress-card">
+                <div class="progress-heading">
+                    <h3>Today's Progress</h3>
+                    <span id="progressText">0%</span>
+                </div>
+
+                <div class="progress-track">
+                    <div id="progressBar" class="progress-fill"></div>
+                </div>
+            </section>
+
+            <!-- ADD HABIT -->
+            <section class="habit-section">
+                <h2>Your Daily Habits</h2>
+
+                <form id="habitForm" class="habit-form">
+                    <input type="text" id="habitInput"
+                        placeholder="Enter a new habit..."
+                        maxlength="80" required>
+
+                    <button type="submit">+ Add Habit</button>
+                </form>
+
+                <p id="habitMessage" class="message" aria-live="polite"></p>
+
+                <div id="habitList" class="habit-list">
+                    <p class="empty-message">Loading your habits...</p>
+                </div>
+            </section>
+
+            <!-- REMINDERS -->
+            <section class="reminder-card">
+                <h2>⏰ Daily Reminder</h2>
+                <p>Choose a time to receive a reminder while HabitFlow is open.</p>
+
+                <div class="reminder-controls">
+                    <input type="time" id="reminderTime">
+                    <button id="saveReminderBtn">Save Reminder</button>
+                </div>
+
+                <p id="reminderMessage" class="message"></p>
+            </section>
+
+            <footer>
+                <p>Made with 💜 | HabitFlow</p>
+            </footer>
+
+        </section>
+
+    </main>
+
+    <script type="module" src="app.js"></script>
+</body>
+</html>
